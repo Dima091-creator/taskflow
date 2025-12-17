@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Умный менеджер задач</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Хедер с статистикой -->
+        <header class="header">
+            <h1><i class="fas fa-tasks"></i> TaskFlow</h1>
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="total-tasks">0</span>
+                    <span class="stat-label">Всего задач</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="completed-tasks">0</span>
+                    <span class="stat-label">Выполнено</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="pending-tasks">0</span>
+                    <span class="stat-label">Активные</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="overdue-tasks">0</span>
+                    <span class="stat-label">Просрочено</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Форма добавления задачи -->
+        <div class="add-task-form">
+            <input type="text" id="task-input" placeholder="Что нужно сделать?" class="task-input">
+            <div class="form-controls">
+                <select id="priority-select" class="priority-select">
+                    <option value="low">Низкий приоритет</option>
+                    <option value="medium" selected>Средний приоритет</option>
+                    <option value="high">Высокий приоритет</option>
+                </select>
+                <input type="date" id="due-date" class="due-date">
+                <button id="add-task-btn" class="add-btn">
+                    <i class="fas fa-plus"></i> Добавить
+                </button>
+            </div>
+        </div>
+
+        <!-- Панель фильтров и поиска -->
+        <div class="controls-panel">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Поиск задач...">
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="active">Активные</button>
+                <button class="filter-btn" data-filter="completed">Выполненные</button>
+            </div>
+            <div class="sorting">
+                <select id="sort-select" class="sort-select">
+                    <option value="newest">Сначала новые</option>
+                    <option value="oldest">Сначала старые</option>
+                    <option value="priority">По приоритету</option>
+                    <option value="alphabetical">По алфавиту</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Список задач -->
+        <div class="tasks-container">
+            <ul id="tasks-list" class="tasks-list">
+                <!-- Задачи будут добавляться сюда динамически -->
+            </ul>
+        </div>
+
+        <!-- Уведомление -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <!-- Подключаем скрипт -->
+    <script src="script.js"></script>
+</body>
+</html>
